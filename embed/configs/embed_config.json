@@ -1,0 +1,13 @@
+{
+    "zip_path": "videos.zip",
+    "output": "output.npz",
+    "model_id": "Qwen/Qwen3-VL-Embedding-8B",
+    "instruction": "Retrieve videos relevant to the user's query.",
+    "batch_size": 128,
+    "fps": 1.0,
+    "max_videos": null,
+    "max_pixels": 151200,
+    "gpu_memory_utilization": 0.92,
+    "tensor_parallel_size": 1,
+    "max_model_len": 32768
+}

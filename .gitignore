@@ -1,0 +1,28 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# SLURM logs (the logs/ folders themselves are kept so --output paths work)
+*/logs/*
+!*/logs/.gitkeep
+
+# Local list of input archives (contains cluster paths)
+zip_list.txt
+
+# Never commit donated data or pipeline outputs
+*.zip
+*.mp4
+*.wav
+*.jsonl
+*.npz
+*_skipped.log
+.done_*
+
+# Local files kept out of the repository
+_not_for_github/

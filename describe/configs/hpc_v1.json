@@ -1,0 +1,16 @@
+{
+    "zip_path": "videos.zip",
+    "prompt": "prompts/v5.md",
+    "output": "output.jsonl",
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct-FP8",
+    "fps": 1.0,
+    "max_new_tokens": 512,
+    "max_videos": null,
+    "temperature": 0.4,
+    "top_p": 0.9,
+    "top_k": 40,
+    "batch_size": 16,
+    "gpu_memory_utilization": 0.92,
+    "tensor_parallel_size": 1,
+    "max_model_len": 32768
+}
