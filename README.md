@@ -34,7 +34,6 @@ Keeping videos zipped matters on shared clusters. Our Snellius scratch allocatio
 config.sh                 cluster paths and settings shared by all job scripts (edit once)
 transcribe/               stage 1: audio → transcript
   transcribe_audio_hpc.py
-  benchmark_mp4_vs_wav.py
   pyproject.toml          the stage's dependencies, pinned to the versions we ran
   uv.lock                 exact version of every package, used by `uv sync`
   requirements.txt        the same pins, for pip
@@ -42,8 +41,8 @@ transcribe/               stage 1: audio → transcript
   logs/                   SLURM logs (job scripts write here)
 describe/                 stage 2: frames → description
   describe_video_hpc.py
-  configs/                model and sampling settings (hpc_v2.json = what we used)
-  prompts/                description prompt (v5.md)
+  configs/hpc_v2.json     model and sampling settings
+  prompts/v5.md           description prompt
   pyproject.toml, uv.lock, requirements.txt
   sh/, logs/
 embed/                    stage 3: video → vector

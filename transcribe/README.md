@@ -9,7 +9,7 @@
 3. **Transcribe.** The WAV files are transcribed in large batches (`--batch-size`, 2,048 in our runs) with automatic language detection.
 4. **Write results.** One JSON line per video is appended to the output after every batch. The WAV files are deleted at the end.
 
-**Why convert to WAV first?** Passing pre-converted 16 kHz mono WAV files to the model was faster than streaming the `.mp4` audio to it directly. `benchmark_mp4_vs_wav.py` compares the two on 256 videos. Loading data took most of the runtime, so larger batch sizes gave only marginal gains.
+**Why convert to WAV first?** Passing pre-converted 16 kHz mono WAV files to the model was faster than streaming the `.mp4` audio to it directly. Loading data took most of the runtime, so larger batch sizes gave only marginal gains.
 
 ## Running
 
@@ -20,7 +20,6 @@ Run these from this folder, after the setup in the [main README](../README.md#se
 | `sbatch sh/test_transcribe.sh` | Smoke test on the first `N_VIDEOS` (default 256) videos of the test archive |
 | `sbatch --array=0-<N-1>%32 sh/submit_transcribe.sh` | Full run: one array task per archive in `zip_list.txt` |
 | `sbatch sh/benchmark_batch_size.sh` | Throughput at each batch size in `BATCH_SIZES` (default `512 1024 1536 2048`) |
-| `sbatch sh/benchmark_mp4_vs_wav.sh` | Speed and output of `.mp4` input vs `.wav` input |
 
 To process a single archive in an interactive GPU session:
 

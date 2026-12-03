@@ -48,15 +48,9 @@ python describe_video_hpc.py --config configs/hpc_v2.json \
     --zip-path /path/to/videos.zip --output descriptions.jsonl
 ```
 
-## Configs
+## Config
 
-| File | Use |
-|---|---|
-| `configs/hpc_v2.json` | Settings for our full run, and the default for all scripts |
-| `configs/hpc_v1.json` | Earlier settings: temperature 0.4, batch size 16, no repetition penalty |
-| `configs/age_prompt.json` with `prompts/age_prompt.md` | **Experimental, not used for our results.** Asks a different model (`Qwen/Qwen3.5-9B`) for each visible person's age category and apparent gender, as JSON. `describe_video_hpc.py` does not read its `min_p`, `presence_penalty` and `enable_thinking` keys; it prints a warning and ignores them. |
-
-Config keys can also be passed as command-line flags (`--batch-size`, `--temperature`, …), which override the config file. The exception is `repetition_penalty`, which can only be set in the config file.
+`configs/hpc_v2.json` holds the settings for our full run, and every script uses it by default. Config keys can also be passed as command-line flags (`--batch-size`, `--temperature`, …), which override the config file. The exception is `repetition_penalty`, which can only be set in the config file.
 
 | Key | `hpc_v2.json` | Meaning |
 |---|---|---|
